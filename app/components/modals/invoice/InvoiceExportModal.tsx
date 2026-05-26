@@ -28,7 +28,7 @@ type InvoiceExportModalType = {
 const InvoiceExportModal = ({ children }: InvoiceExportModalType) => {
     const [open, setOpen] = useState(false);
 
-    const { invoicePdfLoading, exportInvoiceAs } = useInvoiceContext();
+    const { invoicePdfLoading, exportInvoiceAs, downloadInvoiceImage, invoiceImageLoading } = useInvoiceContext();
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>{children}</DialogTrigger>
@@ -44,6 +44,14 @@ const InvoiceExportModal = ({ children }: InvoiceExportModalType) => {
                 {/* Export options here */}
 
                 <div className="flex flex-wrap flex-row gap-5">
+                    <BaseButton
+                        tooltipLabel="Export Invoice as PNG Image"
+                        variant="outline"
+                        disabled={invoiceImageLoading}
+                        onClick={downloadInvoiceImage}
+                    >
+                        {invoiceImageLoading ? "Generating..." : "Export as PNG"}
+                    </BaseButton>
                     <BaseButton
                         tooltipLabel="Export Invoice as JSON"
                         variant="outline"

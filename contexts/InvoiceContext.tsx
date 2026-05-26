@@ -24,6 +24,7 @@ import { exportInvoice } from "@/services/invoice/client/exportInvoice";
 import {
   FORM_DEFAULT_VALUES,
   GENERATE_PDF_API,
+  GENERATE_IMAGE_API,
   SEND_PDF_API,
   SHORT_DATE_OPTIONS,
   LOCAL_STORAGE_INVOICE_DRAFT_KEY,
@@ -48,6 +49,8 @@ const defaultInvoiceContext = {
   deleteInvoice: (index: number) => {},
   sendPdfToMail: (email: string): Promise<void> => Promise.resolve(),
   exportInvoiceAs: (exportAs: ExportTypes) => {},
+  downloadInvoiceImage: async () => {},
+  invoiceImageLoading: false,
   importInvoice: (file: File) => {},
 };
 
@@ -83,6 +86,7 @@ export const InvoiceContextProvider = ({
   // Variables
   const [invoicePdf, setInvoicePdf] = useState<Blob>(new Blob());
   const [invoicePdfLoading, setInvoicePdfLoading] = useState<boolean>(false);
+  const [invoiceImageLoading, setInvoiceImageLoading] = useState<boolean>(false);
 
   // Saved invoices
   const [savedInvoices, setSavedInvoices] = useState<InvoiceType[]>([]);
@@ -342,6 +346,38 @@ export const InvoiceContextProvider = ({
   };
 
   /**
+   * Generate and download a PNG image of the current invoice.
+   */
+  const downloadInvoiceImage = useCallback(async () => {
+    setInvoiceImageLoading(true);
+    try {
+      const formValues = getValues();
+      const response = await fetch(GENERATE_IMAGE_API, {
+        method: "POST",
+        body: JSON.stringify(formValues),
+      });
+
+      if (!response.ok) {
+        throw new Error("Image generation failed");
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "invoice.png";
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      a.remove();
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setInvoiceImageLoading(false);
+    }
+  }, [getValues]);
+
+  /**
    * Export an invoice in the specified format using the provided form values.
    *
    * This function initiates the export process with the chosen export format and the form data.
@@ -408,6 +444,8 @@ export const InvoiceContextProvider = ({
         deleteInvoice,
         sendPdfToMail,
         exportInvoiceAs,
+        downloadInvoiceImage,
+        invoiceImageLoading,
         importInvoice,
       }}
     >

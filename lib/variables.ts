@@ -17,6 +17,7 @@ export const AUTHOR_GITHUB = "https://github.com/al1abb";
  * API endpoints
  */
 export const GENERATE_PDF_API = "/api/invoice/generate";
+export const GENERATE_IMAGE_API = "/api/invoice/generate-image";
 export const SEND_PDF_API = "/api/invoice/send";
 export const EXPORT_INVOICE_API = "/api/invoice/export";
 

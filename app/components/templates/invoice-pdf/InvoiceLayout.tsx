@@ -40,8 +40,37 @@ export default function InvoiceLayout({ data, children }: InvoiceLayoutProps) {
         <>
             {head}
             <section style={{ fontFamily: "Outfit, sans-serif" }}>
-                <div className="flex flex-col p-4 sm:p-10 bg-white rounded-xl min-h-[60rem]">
-                    {children}
+                <div
+                    className="flex flex-col p-4 sm:p-10 bg-white rounded-xl min-h-[60rem]"
+                    style={{ position: "relative" }}
+                >
+                    {details.invoiceLogo && (
+                        <div
+                            style={{
+                                position: "absolute",
+                                top: 0,
+                                right: 0,
+                                bottom: 0,
+                                left: 0,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                opacity: 0.1,
+                                zIndex: 0,
+                                pointerEvents: "none",
+                                overflow: "hidden",
+                            }}
+                        >
+                            <img
+                                src={details.invoiceLogo}
+                                style={{ width: "auto", height: "60%" }}
+                                alt=""
+                            />
+                        </div>
+                    )}
+                    <div style={{ position: "relative", zIndex: 1 }}>
+                        {children}
+                    </div>
                 </div>
             </section>
         </>
