@@ -17,7 +17,8 @@ const BaseFooter = () => {
                     target="_blank"
                     style={{ textDecoration: "underline" }}
                 >
-                    Ali Abbasov
+                    {/* Ali Abbasov */}
+                    Adoyi Owoicho
                 </a>
             </p>
         </footer>
